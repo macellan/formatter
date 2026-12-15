@@ -24,8 +24,8 @@ const Issuers: CardIssuer[] = [
     {
         name: 'mastercard',
         title: 'Mastercard',
-        pattern: /^5[1-5]\d*$/,
-        simplePattern: /^5[1-5]\d*$/,
+        pattern: /^(5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)\d*$/,
+        simplePattern: /^(5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)\d*$/,
         groupPattern: /(\d{1,4})(\d{1,4})?(\d{1,4})?(\d{1,4})?/,
         digits: 16,
         maxLength: 19,
