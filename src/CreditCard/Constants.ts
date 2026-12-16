@@ -34,8 +34,8 @@ const Issuers: CardIssuer[] = [
     {
         name: 'discover',
         title: 'Discover',
-        pattern: /^(6011|65\d{2}|64[4-9]\d)\d{12,15}$/,
-        simplePattern: /^(6011|64[4-9]|65)/,
+        pattern: /^(6011|64[4-9]\d)\d{12,15}$/,
+        simplePattern: /^(6011|64[4-9])/,
         groupPattern: /(\d{1,4})(\d{1,4})?(\d{1,4})?(\d{1,4})?(\d{1,3})?/,
         digits: 16,
         maxLength: 23,
@@ -44,8 +44,8 @@ const Issuers: CardIssuer[] = [
     {
         name: 'troy',
         title: 'Troy',
-        pattern: /^(9792|2205)\d{12}$/,
-        simplePattern: /^(9792|2205)/,
+        pattern: /^(9792\d{12}|65\d{14}|2205\d{12})$/,
+        simplePattern: /^(9792|65|2205)/,
         groupPattern: /(\d{1,4})(\d{1,4})?(\d{1,4})?(\d{1,4})?/,
         digits: 16,
         maxLength: 19,

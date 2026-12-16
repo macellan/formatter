@@ -55,6 +55,27 @@ describe('test getIssuer method', () => {
         )
     })
 
+    it('should detect Troy co-badged 65 numbers as Troy', () => {
+        expect(CreditCardFormatter.getIssuer('6504576578126549')?.name).toBe(
+            'troy'
+        )
+        expect(CreditCardFormatter.getIssuer('6587619825149656')?.name).toBe(
+            'troy'
+        )
+        expect(CreditCardFormatter.getIssuer('650457******6549')?.name).toBe(
+            'troy'
+        )
+    })
+
+    it('should still detect the other Discover ranges', () => {
+        expect(CreditCardFormatter.getIssuer('6440000000000000')?.name).toBe(
+            'discover'
+        )
+        expect(CreditCardFormatter.getIssuer('6490000000000000')?.name).toBe(
+            'discover'
+        )
+    })
+
     it('should not detect numbers next to the Troy 2205 range', () => {
         expect(
             CreditCardFormatter.getIssuer('2204000000000000')
@@ -144,10 +165,14 @@ describe('test validate method', () => {
     it('should accept a full Troy number', () => {
         expect(CreditCardFormatter.validate('9792 0300 0000 0000')).toBe(true)
         expect(CreditCardFormatter.validate('2205 0000 0000 0000')).toBe(true)
+        expect(CreditCardFormatter.validate('6504 5765 7812 6549')).toBe(true)
     })
 
     it('should reject a Troy number that is not 16 digits', () => {
         expect(CreditCardFormatter.validate('2205 0000 0000')).toBe(false)
+        expect(CreditCardFormatter.validate('6504 5765 7812 6549 0')).toBe(
+            false
+        )
         expect(CreditCardFormatter.validate('9792 0300 0000 0000 0')).toBe(
             false
         )
