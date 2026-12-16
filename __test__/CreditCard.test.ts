@@ -76,6 +76,18 @@ describe('test getIssuer method', () => {
         )
     })
 
+    it('should detect the issuer of a number written with dashes', () => {
+        expect(CreditCardFormatter.getIssuer('5571-1355-1234-5675')?.name).toBe(
+            'mastercard'
+        )
+        expect(CreditCardFormatter.getIssuer('3782-822463-10005')?.name).toBe(
+            'amex'
+        )
+        expect(CreditCardFormatter.getIssuer('4111-1111-1111-1111')?.name).toBe(
+            'visa'
+        )
+    })
+
     it('should give no issuer for an unknown or empty number', () => {
         expect(
             CreditCardFormatter.getIssuer('1234567890123456')
@@ -94,6 +106,15 @@ describe('test format method', () => {
     it('should group an American Express number as 4-6-5', () => {
         expect(CreditCardFormatter.format('378282246310005')).toBe(
             '3782 822463 10005'
+        )
+    })
+
+    it('should keep every digit of a 19-digit Visa or Discover number', () => {
+        expect(CreditCardFormatter.format('4000000000000000006')).toBe(
+            '4000 0000 0000 0000 006'
+        )
+        expect(CreditCardFormatter.format('6011000000000000004')).toBe(
+            '6011 0000 0000 0000 004'
         )
     })
 })
