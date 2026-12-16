@@ -85,6 +85,23 @@ describe('test validate method', () => {
         expect(CreditCardFormatter.validate('2221 0000 0000 0009')).toBe(true)
     })
 
+    it('should accept a full Mastercard number at each end of its ranges', () => {
+        expect(CreditCardFormatter.validate('5100 0000 0000 0008')).toBe(true)
+        expect(CreditCardFormatter.validate('5599 9999 9999 9999')).toBe(true)
+        expect(CreditCardFormatter.validate('2720 9999 9999 9999')).toBe(true)
+    })
+
+    it('should reject a Mastercard number that is not 16 digits', () => {
+        expect(CreditCardFormatter.validate('5100 0000 0008')).toBe(false)
+        expect(CreditCardFormatter.validate('2221 0000 0009')).toBe(false)
+        expect(CreditCardFormatter.validate('5100 0000 0000 0000 8')).toBe(
+            false
+        )
+        expect(CreditCardFormatter.validate('2720 9999 9999 9999 9')).toBe(
+            false
+        )
+    })
+
     it('should accept a full Troy number', () => {
         expect(CreditCardFormatter.validate('9792 0300 0000 0000')).toBe(true)
     })
