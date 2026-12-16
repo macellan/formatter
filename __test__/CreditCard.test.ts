@@ -46,6 +46,24 @@ describe('test getIssuer method', () => {
         ).toBeUndefined()
     })
 
+    it('should detect Troy 2205 numbers', () => {
+        expect(CreditCardFormatter.getIssuer('2205000000000000')?.name).toBe(
+            'troy'
+        )
+        expect(CreditCardFormatter.getIssuer('220500******1234')?.name).toBe(
+            'troy'
+        )
+    })
+
+    it('should not detect numbers next to the Troy 2205 range', () => {
+        expect(
+            CreditCardFormatter.getIssuer('2204000000000000')
+        ).toBeUndefined()
+        expect(
+            CreditCardFormatter.getIssuer('2206000000000000')
+        ).toBeUndefined()
+    })
+
     it('should detect the issuer of a masked number', () => {
         expect(CreditCardFormatter.getIssuer('55711355******75')?.name).toBe(
             'mastercard'
@@ -104,5 +122,13 @@ describe('test validate method', () => {
 
     it('should accept a full Troy number', () => {
         expect(CreditCardFormatter.validate('9792 0300 0000 0000')).toBe(true)
+        expect(CreditCardFormatter.validate('2205 0000 0000 0000')).toBe(true)
+    })
+
+    it('should reject a Troy number that is not 16 digits', () => {
+        expect(CreditCardFormatter.validate('2205 0000 0000')).toBe(false)
+        expect(CreditCardFormatter.validate('9792 0300 0000 0000 0')).toBe(
+            false
+        )
     })
 })

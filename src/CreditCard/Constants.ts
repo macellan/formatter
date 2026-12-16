@@ -44,8 +44,8 @@ const Issuers: CardIssuer[] = [
     {
         name: 'troy',
         title: 'Troy',
-        pattern: /^9792\d{12}$/,
-        simplePattern: /^9792/,
+        pattern: /^(9792|2205)\d{12}$/,
+        simplePattern: /^(9792|2205)/,
         groupPattern: /(\d{1,4})(\d{1,4})?(\d{1,4})?(\d{1,4})?/,
         digits: 16,
         maxLength: 19,
