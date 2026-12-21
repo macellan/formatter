@@ -1,5 +1,12 @@
+export type CardIssuerName =
+    | 'amex'
+    | 'visa'
+    | 'mastercard'
+    | 'discover'
+    | 'troy'
+
 export interface CardIssuer {
-    name: string
+    name: CardIssuerName
     title: string
     pattern: RegExp
     simplePattern: RegExp
