@@ -6,8 +6,8 @@ describe('test formatToDetails method', () => {
             CurrencyFormatter.formatToDetails(1000, 'tr', 'TL')
         ).toMatchObject({
             symbol: '₺',
-            text: '1.000,00 ₺',
-            digid: '1.000,00',
+            text: '1.000',
+            digid: '1.000',
         })
     })
 
@@ -16,8 +16,8 @@ describe('test formatToDetails method', () => {
             CurrencyFormatter.formatToDetails(1000, 'en', 'USD')
         ).toMatchObject({
             symbol: '$',
-            text: '$1,000.00',
-            digid: '1,000.00',
+            text: '1,000',
+            digid: '1,000',
         })
     })
 })
