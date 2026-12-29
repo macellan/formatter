@@ -2,7 +2,7 @@
     "name": "@macellan/formatter",
     "author": "Onur Özkaya",
     "module": "dist/formatter.esm.js",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "license": "MIT",
     "packageManager": "yarn@1.22.22",
     "main": "dist/index.js",

@@ -1,5 +1,16 @@
 
 
+## [1.2.1](https://github.com/macellan/formatter/compare/v1.2.0...v1.2.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **CreditCard:** align issuer detection and 19-digit formatting ([7ca579f](https://github.com/macellan/formatter/commit/7ca579f61423c5f0fdabd089f8db8f570b2101f4))
+* **CreditCard:** detect mastercard 2-series bins ([b9c806a](https://github.com/macellan/formatter/commit/b9c806a0429b29a3b9c9ecb7e7ad6b8b9ebd9ea9))
+* **CreditCard:** detect troy 2205 bins ([8a55acb](https://github.com/macellan/formatter/commit/8a55acbcf7932dcf410e7bcac37990bbbbf31726))
+* **CreditCard:** detect troy co-badged 65 bins as troy ([afa9173](https://github.com/macellan/formatter/commit/afa91739adfe7f48f7dbd5d36c65a7309d5ee931))
+* **CreditCard:** require 16 digits for mastercard validation ([1669f7e](https://github.com/macellan/formatter/commit/1669f7e84566275454e86bf86905898c2adfede5))
+
 # [1.2.0](https://github.com/macellan/formatter/compare/v1.1.0...v1.2.0) (2025-09-09)
 
 
