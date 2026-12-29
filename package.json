@@ -4,6 +4,7 @@
     "module": "dist/formatter.esm.js",
     "version": "1.2.0",
     "license": "MIT",
+    "packageManager": "yarn@1.22.22",
     "main": "dist/index.js",
     "typings": "dist/index.d.ts",
     "files": [
